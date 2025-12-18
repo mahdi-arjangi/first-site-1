@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Orders | Modern Store</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<button id="backToTop" title="Back to top">⬆</button>
+<body>
+
+    <header class="navbar">
+    <h2>Modern<span>Store</span></h2>
+
+    <button onclick="location.href='index.html'">🏠</button>
+    <button id="theme-btn">🌙</button>
+    <button onclick="logout()">🚪 Logout</button>
+  </header>
+
+    <main class="orders-page">
+        <h3>📦 My Orders</h3>
+
+        <div id="orders-list" class="orders-list"></div>
+    </main>
+
+    <button id="clear-orders-btn" class="clear-orders-btn" onclick="clearAllOrders()">
+        🗑 Clear All Orders
+    </button>
+
+
+    <!-- Footer -->
+    <div id="detail" class="detail">
+        <div id="detail-box" class="detail-box"></div>
+    </div>
+
+    <div id="footer"></div>
+    <script>
+    fetch("footer.html")
+        .then(res => res.text())
+        .then(html => {
+        document.getElementById("footer").innerHTML = html;
+        });
+    </script>
+
+    <script src="js/orders.js"></script>
+</body>
+</html>

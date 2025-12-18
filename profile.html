@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Profile | Modern Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<button id="backToTop" title="Back to top">⬆</button>
+<body>
+
+  <header class="navbar">
+    <h2>Modern<span>Store</span></h2>
+
+    <button onclick="location.href='index.html'">🏠</button>
+    <button id="theme-btn">🌙</button>
+  </header>
+
+  <main class="profile-container">
+    <div class="profile-card">
+      <div class="avatar" id="avatar">🙂</div>
+
+      <button class="edit-btn" onclick="location.href='edit-profile.html'">
+      ✏️ Edit Profile
+      </button>
+
+
+      <h2 id="profile-username"></h2>
+
+      <div class="profile-info">
+        <div>
+          <span id="order-count">0</span>
+          <p>Orders</p>
+        </div>
+        <div>
+          <span id="cart-items-count">0</span>
+          <p>Cart Items</p>
+        </div>
+      </div>
+
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <div id="detail" class="detail">
+      <div id="detail-box" class="detail-box"></div>
+  </div>
+
+  <div id="footer"></div>
+  <script>
+  fetch("footer.html")
+      .then(res => res.text())
+      .then(html => {
+      document.getElementById("footer").innerHTML = html;
+      });
+  </script>
+
+  <script src="js/profile.js"></script>
+</body>
+</html>
